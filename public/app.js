@@ -81,27 +81,38 @@ async function loadAnnouncements() {
 
 function initMap() {
   fetchJSON('/api/locations')
-    .then((locations) => {
-      const center = [31.5009, 74.3178];
-      const map = L.map('map').setView(center, 16);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
-
-      locations.forEach((loc) => {
-        L.marker([loc.lat, loc.lng])
-          .addTo(map)
-          .bindPopup(`<strong>${loc.name}</strong><br/>${loc.type}<br/>${loc.description}`);
-      });
-    })
+    .then(renderMap)
     .catch(() => {
-      const mapEl = document.getElementById('map');
-      mapEl.innerHTML = 'Map failed to load.';
-      mapEl.style.display = 'flex';
-      mapEl.style.alignItems = 'center';
-      mapEl.style.justifyContent = 'center';
+      // Fallback if API fails (e.g., server not running); uses cached mock points.
+      renderMap([
+        { name: 'E Block Academic Building', type: 'Academic building', lat: 31.5012, lng: 74.3195, description: 'Core classrooms and labs.' },
+        { name: 'S Block Auditorium', type: 'Academic building', lat: 31.5004, lng: 74.3184, description: 'Lecture hall and event space.' },
+        { name: 'Main Library (Ewing Memorial)', type: 'Library', lat: 31.5019, lng: 74.3176, description: 'Study areas, archives, and digital resources.' },
+        { name: 'Hostel Complex', type: 'Hostels', lat: 31.5027, lng: 74.3168, description: 'Student residence hostels.' },
+        { name: 'Central Cafeteria', type: 'Cafeteria', lat: 31.5007, lng: 74.3172, description: 'Cafeteria and coffee kiosk.' },
+        { name: 'Lucas Center', type: 'Academic building', lat: 31.5225347, lng: 74.3325339, description: 'Lucas Center near the northern side of campus.' }
+      ]);
     });
+}
+
+function renderMap(locations) {
+  const defaultCenter = [31.5009, 74.3178];
+  const map = L.map('map').setView(defaultCenter, 16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const bounds = L.latLngBounds([]);
+  locations.forEach((loc) => {
+    L.marker([loc.lat, loc.lng])
+      .addTo(map)
+      .bindPopup(`<strong>${loc.name}</strong><br/>${loc.type}<br/>${loc.description}`);
+    bounds.extend([loc.lat, loc.lng]);
+  });
+  if (locations.length > 0 && bounds.isValid()) {
+    map.fitBounds(bounds, { padding: [20, 20] });
+  }
 }
 
 attachmentInput.addEventListener('change', (e) => {

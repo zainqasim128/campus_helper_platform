@@ -33,6 +33,13 @@
     "lat": 31.5007,
     "lng": 74.3172,
     "description": "Cafeteria and coffee kiosk."
+  },
+  {
+    "name": "Lucas Center",
+    "type": "Academic building",
+    "lat": 31.5225347,
+    "lng": 74.3325339,
+    "description": "Lucas Center near the northern side of campus."
   }
 ]
 

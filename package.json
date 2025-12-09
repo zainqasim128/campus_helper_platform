@@ -1,0 +1,23 @@
+{
+  "name": "campus-hub",
+  "version": "1.0.0",
+  "description": "Simple campus services web app for Forman Christian College Lahore",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "keywords": [
+    "campus",
+    "leaflet",
+    "chatbot",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
+

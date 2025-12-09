@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCC Campus Hub</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-o9N1j7kP09rroWJ4v0uQH90G0nNQ7LJxusqHuxZiZ3g="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Forman Christian College (A Chartered University), Lahore</p>
+        <h1>Campus Service Desk</h1>
+        <p class="subtitle">Submit issues, see updates, explore campus, and ask quick questions.</p>
+      </div>
+      <div class="status">
+        <span class="dot online"></span>
+        <span>Online</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card wide">
+        <div class="card-header">
+          <h2>Submit a request</h2>
+          <p>Maintenance, academic help, lost and found, or general queries.</p>
+        </div>
+        <form id="request-form">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select a category</option>
+              <option>Maintenance</option>
+              <option>Academic help</option>
+              <option>Lost and found</option>
+              <option>General query</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="description">Short description</label>
+            <textarea id="description" rows="3" required placeholder="Describe the issue briefly"></textarea>
+          </div>
+          <div class="field">
+            <label for="attachment">Optional attachment/photo</label>
+            <input type="file" id="attachment" accept="image/*" />
+          </div>
+          <button type="submit">Submit request</button>
+          <p id="form-status" class="muted"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Service dashboard</h2>
+          <p>Update status as staff/admin. Mock auth assumed.</p>
+        </div>
+        <div class="table-wrapper">
+          <table id="requests-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Timestamp</th>
+                <th>Status</th>
+                <th>Attachment</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Campus map</h2>
+          <p>Key spots around Forman Christian College, Lahore.</p>
+        </div>
+        <div id="map"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Announcements</h2>
+          <p>Latest campus updates (mock).</p>
+        </div>
+        <ul id="announcements"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>AI campus assistant</h2>
+          <p>Ask for directions, timings, and campus rules. No personal data.</p>
+        </div>
+        <div id="chat">
+          <div id="chat-log"></div>
+          <div class="chat-input">
+            <input id="chat-message" type="text" placeholder="Ask a campus question..." />
+            <button id="chat-send" type="button">Send</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+

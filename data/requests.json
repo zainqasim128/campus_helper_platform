@@ -1,0 +1,27 @@
+[
+  {
+    "id": "req-1001",
+    "category": "Maintenance",
+    "description": "AC not cooling in E Block classroom 103.",
+    "status": "Pending",
+    "timestamp": "2025-12-08T08:00:00.000Z",
+    "attachment": ""
+  },
+  {
+    "id": "req-1002",
+    "category": "Academic help",
+    "description": "Need guidance on BSCS final year project supervisor options.",
+    "status": "In Progress",
+    "timestamp": "2025-12-08T10:30:00.000Z",
+    "attachment": ""
+  },
+  {
+    "id": "req-1003",
+    "category": "Lost and found",
+    "description": "Lost black wallet near Business School lawns.",
+    "status": "Resolved",
+    "timestamp": "2025-12-07T17:45:00.000Z",
+    "attachment": ""
+  }
+]
+
